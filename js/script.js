@@ -64,25 +64,29 @@ document.addEventListener("DOMContentLoaded", () => {
             "Pa#4": 213.00,
             "Bou4": 216.00,
             "Ga#4": 242.32,
-            "Zw4": 323.30
+            "Ke4": 282.67, // Di --8-- Ke
+            "Zw4": 323.30 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
-        "329.63": { // Medium-low E4
+        "329.63": { // Medium-low E4 
             "Pa#4": 238.00,
-            "Bou4": 242.45,
-            "Ga#4": 271.99,
-            "Zw4": 363.25
+            "Bou4": 242.45, // Pa --10-- Bou
+            "Ga#4": 271.99, // Ga# --8-- Di
+            "Ke4": 317.64, // Di --8-- Ke
+            "Zw4": 363.25 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
-        "349.23": { // Medium F4
+        "349.23": { // Medium F4 
             "Pa#4": 251.00,
-            "Bou4": 256.87,
-            "Ga#4": 288.61,
-            "Zw4": 384.87
+            "Bou4": 256.87, // Pa --10-- Bou
+            "Ga#4": 288.61, // Ga# --8-- Di
+            "Ke4": 336.16, // Di --8-- Ke
+            "Zw4": 384.87 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
         "392.00": { // High G4
             "Pa#4": 282.00,
             "Bou4": 288.00,
             "Ga#4": 324.00,
-            "Zw4": 432.00
+            "Ke4": 377.33, // Di --8-- Ke
+            "Zw4": 432.00 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         }
     };
 
