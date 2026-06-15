@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Zw4": 363.25 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
         "349.23": { // Medium F4 
-            "Ni#4": 237.96, // Ni --8-- Pa
+            "Ni#4": 228.00, // Ni --8-- Pa ??
             "Pa#4": 251.00,
             "Bou4": 256.87, // Pa --10-- Bou
             "Ga#4": 288.61, // Ga# --8-- Di
