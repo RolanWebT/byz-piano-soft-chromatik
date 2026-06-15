@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Define notes with their Western and new Greek names, and offsets from A4
     const notes = [
         { byzName: "Ni", greekName: "Νη", a4Offset: -9, isBlack: false },
-        { byzName: "Ni#", greekName: "Νη+", a4Offset: -8, isBlack: true },
+        { byzName: "Ni#", greekName: "Πα-", a4Offset: -8, isBlack: true },
         { byzName: "Pa", greekName: "Πα", a4Offset: -7, isBlack: false },
         { byzName: "Pa#", greekName: "Βου-", a4Offset: -6, isBlack: true },
         { byzName: "Bou", greekName: "Βου", a4Offset: -5, isBlack: false },
@@ -61,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         */
         "293.66": { // Low D4
+            "Ni#4": 188.87,// Ni --8-- Pa
             "Pa#4": 213.00,
             "Bou4": 216.00,
             "Ga#4": 242.32,
@@ -68,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Zw4": 323.30 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
         "329.63": { // Medium-low E4 
+            "Ni#4": 212.00, // Ni --8-- Pa
             "Pa#4": 238.00,
             "Bou4": 242.45, // Pa --10-- Bou
             "Ga#4": 271.99, // Ga# --8-- Di
@@ -75,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Zw4": 363.25 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
         "349.23": { // Medium F4 
+            "Ni#4": 237.96, // Ni --8-- Pa
             "Pa#4": 251.00,
             "Bou4": 256.87, // Pa --10-- Bou
             "Ga#4": 288.61, // Ga# --8-- Di
@@ -82,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "Zw4": 384.87 // (Ke --14-- Zw --8-- Ni) Zw Diatonik
         },
         "392.00": { // High G4
+            "Ni#4": 252.11, // Ni --8-- Pa
             "Pa#4": 282.00,
             "Bou4": 288.00,
             "Ga#4": 324.00,
@@ -176,7 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- Tuning Logic ---
     function setBaseTuning(selectedOptionValue) {
         baseA4Frequency = parseFloat(selectedOptionValue);
-        currentFrequencySpan.textContent = baseA4Frequency.toFixed(3);
+        currentFrequencySpan.textContent = baseA4Frequency.toFixed(2);
 
         // Update the active overrides based on the selected tuning key
         // We use the string value (e.g., "329.63") to find the right object
@@ -184,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         stopAllNotes();
 
         // Changed range: F4 (Γα) to E5 (Βου)
-        generatePianoKeys("Pa", 4, "Bou", 5);
+        generatePianoKeys("Ni", 4, "Pa", 5);
 
     }
 
@@ -323,22 +327,23 @@ document.addEventListener("DOMContentLoaded", () => {
     // The mapping is designed to match the keys of a piano, where each key corresponds to a specific note.
     // The keys 'a', 's', 'd', etc. correspond to notes Ga, Di, Ke, etc.
     const keyboardMap = {
-        a: "Pa4",
-        w: "Pa#4",
-        s: "Bou4",
-        d: "Ga4",
-        r: "Ga#4",
-        f: "Di4",
-        t: "Di#4",
-        g: "Ke4",
+        a: "Ni4",
+        w: "Ni#4",
+        s: "Pa4",
+        e: "Pa#4",
+        d: "Bou4",
+
+        f: "Ga4",
+        t: "Ga#4",
+        g: "Di4",
         y: "Ke#4",
-        h: "Zw4",
-        j: "Ni5",
-        i: "Ni#5",
-        k: "Pa5",
-        o: "Pa#5",
-        l: "Bou5",
-        z: "Ke#4",
+        h: "Ke4",
+        u: "Ke#4",
+        j: "Zw4",
+        k: "Ni5",
+        o: "Ni#5",
+        l: "Pa5",
+        z: "Di#4", // for German Keyboard
     };
 
     document.addEventListener("keydown", (event) => {
